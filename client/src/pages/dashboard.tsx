@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Briefcase, Users, Wrench, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import NewJobModal from "@/components/modals/new-job-modal";
-import EmployeeModal from "@/components/modals/employee-modal";
+import EmployeeModal from "../components/modals/employee-modal";
 import type { Job, Employee } from "@shared/schema";
 
 export default function Dashboard() {
@@ -16,7 +16,12 @@ export default function Dashboard() {
   const [jobFilter, setJobFilter] = useState("all");
 
   // Fetch data
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats, isLoading: statsLoading } = useQuery<{
+    activeJobs: number;
+    availableEmployees: number;
+    equipmentInUse: number;
+    thisWeekJobs: number;
+  }>({
     queryKey: ["/api/dashboard/stats"],
   });
 

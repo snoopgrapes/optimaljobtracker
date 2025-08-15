@@ -24,8 +24,8 @@ export const jobs = pgTable("jobs", {
   startDate: timestamp("start_date").notNull(),
   endDate: timestamp("end_date"),
   estimatedDuration: integer("estimated_duration").notNull(), // in days
-  assignedEmployees: jsonb("assigned_employees").$type<string[]>().notNull().default([]),
-  equipmentIds: jsonb("equipment_ids").$type<string[]>().notNull().default([]),
+  assignedEmployees: jsonb("assigned_employees").$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+  equipmentIds: jsonb("equipment_ids").$type<string[]>().notNull().default(sql`'[]'::jsonb`),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, User, Phone, Mail } from "lucide-react";
-import EmployeeModal from "@/components/modals/employee-modal";
+import EmployeeModal from "../components/modals/employee-modal";
 import type { Employee } from "@shared/schema";
 
 export default function Employees() {

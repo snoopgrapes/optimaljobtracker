@@ -37,7 +37,54 @@ export class MemStorage implements IStorage {
   private comments: Map<string, Comment> = new Map();
 
   constructor() {
-    // Initialize with empty data
+    // Initialize with sample data for testing
+    this.initializeSampleData();
+  }
+
+  private async initializeSampleData() {
+    // Sample employees
+    const employee1 = await this.createEmployee({
+      name: "Sarah Johnson",
+      email: "sarah.johnson@company.com",
+      role: "Team Leader",
+      phone: "555-0123",
+      status: "available"
+    });
+
+    const employee2 = await this.createEmployee({
+      name: "Mike Chen",
+      email: "mike.chen@company.com", 
+      role: "Cleaner",
+      phone: "555-0124",
+      status: "available"
+    });
+
+    const employee3 = await this.createEmployee({
+      name: "Emma Wilson",
+      email: "emma.wilson@company.com",
+      role: "Specialist",
+      phone: "555-0125", 
+      status: "available"
+    });
+
+    // Sample equipment
+    await this.createEquipment({
+      name: "Pressure Washer Pro 3000",
+      type: "pressure-washer",
+      status: "available"
+    });
+
+    await this.createEquipment({
+      name: "Industrial Vacuum XL",
+      type: "vacuum", 
+      status: "available"
+    });
+
+    await this.createEquipment({
+      name: "Safety Harness Set",
+      type: "safety-gear",
+      status: "available"
+    });
   }
 
   // Employee methods
@@ -54,6 +101,8 @@ export class MemStorage implements IStorage {
     const employee: Employee = {
       ...insertEmployee,
       id,
+      phone: insertEmployee.phone || null,
+      status: insertEmployee.status || "available",
       createdAt: new Date(),
     };
     this.employees.set(id, employee);
@@ -87,12 +136,18 @@ export class MemStorage implements IStorage {
     const job: Job = {
       ...insertJob,
       id,
+      status: insertJob.status || "scheduled",
+      description: insertJob.description || null,
+      endDate: insertJob.endDate || null,
+      assignedEmployees: insertJob.assignedEmployees || [],
+      equipmentIds: insertJob.equipmentIds || [],
       createdAt: new Date(),
     };
     this.jobs.set(id, job);
     
     // Update assigned employees status to on_job
-    for (const employeeId of job.assignedEmployees) {
+    const employeeIds = Array.isArray(job.assignedEmployees) ? job.assignedEmployees : [];
+    for (const employeeId of employeeIds) {
       const employee = this.employees.get(employeeId);
       if (employee) {
         await this.updateEmployee(employeeId, { status: "on_job" });
@@ -100,7 +155,8 @@ export class MemStorage implements IStorage {
     }
     
     // Update equipment status to in_use
-    for (const equipmentId of job.equipmentIds) {
+    const equipmentIds = Array.isArray(job.equipmentIds) ? job.equipmentIds : [];
+    for (const equipmentId of equipmentIds) {
       const equipment = this.equipment.get(equipmentId);
       if (equipment) {
         await this.updateEquipment(equipmentId, { status: "in_use", currentJobId: id });
@@ -161,6 +217,8 @@ export class MemStorage implements IStorage {
     const equipment: Equipment = {
       ...insertEquipment,
       id,
+      status: insertEquipment.status || "available",
+      currentJobId: insertEquipment.currentJobId || null,
       createdAt: new Date(),
     };
     this.equipment.set(id, equipment);
